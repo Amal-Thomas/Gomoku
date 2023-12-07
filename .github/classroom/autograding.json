@@ -1,0 +1,34 @@
+{
+  "tests": [
+    {
+      "name": "Gomoku Random Tests",
+      "setup": "mvn compile",
+      "run": "mvn -Dtest=GomokuRandomTest test",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 5
+    },
+    {
+      "name": "Gomoku Tests",
+      "setup": "mvn compile",
+      "run": "mvn -Dtest=GomokuTest test",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 5
+    },
+    {
+      "name": "Game Controller Tests",
+      "setup": "mvn compile",
+      "run": "mvn -Dtest=GameControllerTest test",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 5
+    }
+  ]
+}
