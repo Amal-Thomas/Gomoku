@@ -61,6 +61,20 @@ public class GameController {
      */
 
     /**
+ * Method Name: printBoard
+ * Method Output: none
+ * Method Input: none
+ * Explanation: This method prints the current state of the game board to the console. It follows these steps:
+ *  1. Retrieves the list of stones from the game using game.getStones().
+ *  2. Iterates through each stone in the list, updating the board array based on stone positions and colors.
+ *  3. Prints column numbers at the top of the board for easy reference.
+ *  4. Prints each row of the board, indicating 'B' for black stones, 'W' for white stones, and '_' for empty spots.
+ *  5. Ensures proper formatting and spacing for a clear and readable board display.
+ *  6. This method does not return any value.
+ */
+
+
+    /**
      * Method Name: play
      * Method Output: Result
      * Method Input: Scanner console
