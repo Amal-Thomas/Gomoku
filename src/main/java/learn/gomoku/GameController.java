@@ -63,20 +63,20 @@ public class GameController {
      * 7. Prints a message announcing which player goes first.
      */
     public void setup() {
-        board = new char[Gomoku.WIDTH][Gomoku.WIDTH];
-        String playerName = null;
+        board = new char[Gomoku.WIDTH][Gomoku.WIDTH]; //Represents the game board with dimensions WIDTH x WIDTH
+        String playerName = null; //String to store the player name for a human player
 
         System.out.print("Welcome to Gomoku\n");
         System.out.print("=================\n");
 
-        Player playerOne = getPlayer(1, console);
-        if (playerOne.getClass() == HumanPlayer.class) {
+        Player playerOne = getPlayer(1, console); //Asks the user to select the type of player one
+        if (playerOne.getClass() == HumanPlayer.class) { //Sets the name of player one if it is a human player
             System.out.print("Player 1, enter your name: ");
             playerName = console.nextLine();
             playerOne.setName(playerName);
         }
-        Player playerTwo = getPlayer(2, console);
-        if (playerTwo.getClass() == HumanPlayer.class) {
+        Player playerTwo = getPlayer(2, console); //Asks the user to select the type of player two
+        if (playerTwo.getClass() == HumanPlayer.class) { //Sets the name of player one if it is a human player
             System.out.print("Player 2, enter your name: ");
             playerName = console.nextLine();
             playerTwo.setName(playerName);
@@ -106,12 +106,12 @@ public class GameController {
         Player player = null;
         int choice = 0;
         boolean isSuccess = false;
-        do {
+        do { //Repeatedly prompt the user until a valid choice is made
             System.out.printf("\nPlayer %d is:\n", playerNumber);
             System.out.print("1. Human\n");
             System.out.print("2. Random Player\n");
             System.out.print("Select [1-2]: ");
-            choice = Integer.parseInt(console.nextLine());
+            choice = Integer.parseInt(console.nextLine()); //Retrieves the user choice
             System.out.print("\n");
             if (choice == 1) { //Player is Human
                 player = new HumanPlayer();
@@ -122,7 +122,7 @@ public class GameController {
             } else { //Restarts the Setup process if the user fails to enter either 1 or 2
                 System.out.print("Error! Enter either 1 or 2\n");
             }
-        } while (!isSuccess);
+        } while (!isSuccess); //Check if the type of player is successfully chosen
         return player;
     }
 
@@ -139,24 +139,24 @@ public class GameController {
      * 6. This method does not return any value.
      */
     public void printBoard() {
-        List<Stone> stones = game.getStones();
-        for (Stone stone : stones) {
+        List<Stone> stones = game.getStones(); //Retrieves the list of stones from the game
+        for (Stone stone : stones) { //Update the board array based on stone positions and colors
             board[stone.getRow()][stone.getColumn()] = stone.isBlack() ? 'B' : 'W';
         }
-        System.out.print("  ");
+        System.out.print("  "); //Prints column numbers at the top of the board
         for (int i = 0; i < Gomoku.WIDTH; i++) {
             System.out.printf(" %02d", i + 1);
         }
         System.out.print("\n");
         for (int i = 0; i < Gomoku.WIDTH; i++) {
-            System.out.printf("%02d", i + 1);
+            System.out.printf("%02d", i + 1); //Prints row numbers to the left of the board
             for (int j = 0; j < Gomoku.WIDTH; j++) {
                 switch (board[i][j]) {
                     case 'B':
                     case 'W':
                         System.out.printf("  %c", board[i][j]);
                         break;
-                    default:
+                    default: //Prints '_' for empty spots in the board array
                         System.out.print("  _");
                 }
             }
@@ -180,21 +180,21 @@ public class GameController {
      * 8. Returns the result of the player's move.
      */
     public Result play(Scanner console) {
-        System.out.printf("\n%s's Turn\n", game.getCurrent().getName());
-        Stone stone = game.getCurrent().generateMove(game.getStones());
+        System.out.printf("\n%s's Turn\n", game.getCurrent().getName()); //Indicates whose turn it is
+        Stone stone = game.getCurrent().generateMove(game.getStones()); //Random players generate moves while a human player returns null
         if (stone == null) { //A Human player cannot generate moves
             System.out.print("Enter a row: ");
             int row = Integer.parseInt(console.nextLine());
             System.out.print("Enter a column: ");
             int column = Integer.parseInt(console.nextLine());
-            stone = new Stone(row-1, column-1, game.isBlacksTurn());
+            stone = new Stone(row-1, column-1, game.isBlacksTurn()); //With the user's help, creates a human player move
         }
-        Result result = game.place(stone);
-        if (!result.isSuccess()) {
-            System.out.printf("\n%s\n",result.getMessage());
+        Result result = game.place(stone); //Places the stone only if it is a valid move
+        if (!result.isSuccess()) { //Print the message if the move is invalid
+            System.out.printf("\n[Err]: %s\n",result.getMessage());
         }
         System.out.print("\n");
-        printBoard();
+        printBoard(); //Prints the current state of the game board
         return result;
     }
 
@@ -214,13 +214,14 @@ public class GameController {
     public String readRequiredString(String message) {
         String resultString = "";
         String inputString;
-        do {
+        do { //Repeatedly prompt the user until a non-empty string is entered
             System.out.printf("%s", message);
             inputString = console.nextLine();
             for (int i = 0; i < inputString.length(); i++) {
+                //Append each character of the user input string to the result string only if the character is not a whitespace
                 resultString += Character.isWhitespace(inputString.charAt(i))? "": inputString.charAt(i);
             }
-        } while (resultString.isEmpty());
+        } while (resultString.isEmpty()); //Checks if the resulting string without whitespaces is empty
         return resultString;
     }
 
@@ -239,7 +240,7 @@ public class GameController {
         System.out.print("\n");
         String requiredString = readRequiredString("Play Again? [y/n]: ");
         System.out.print("\n");
-        return requiredString.equalsIgnoreCase("y");
+        return requiredString.equalsIgnoreCase("y"); //'Y' or 'y' indicates that the player wants to play again
     }
 
 }
